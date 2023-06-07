@@ -26,7 +26,25 @@ Ofrece herramientas para realizar migraciones de base de datos, lo que permite g
 Puede ser ejecutado en Windows, MacOS y Linux.
 
 ## Concurrencia
-Protege de forma predeterminada los cambios de sobreescribir datos hechos por diferentes usuarios. Es decir, tiene la capacidad de gestionar y controlar el acceso simultáneo de múltiples usuarios o procesos a la misma información almacenada en la base de datos.
+Protege de forma predeterminada los cambios de sobrescribir datos hechos por diferentes usuarios. Es decir, tiene la capacidad de gestionar y controlar el acceso simultáneo de múltiples usuarios o procesos a la misma información almacenada en la base de datos.
 
 ## Transacciones
-Utiliza manejo de transacciones automático
+Utiliza manejo de transacciones automático por lo que se pueden agrupar estas operaciones de la base de datos.
+
+## Caché
+Consultas repetidas retornarán datos del caché en lugar de hacer repetidas consultas a la base de datos.
+
+# Clases contextuales
+Clase derivada de System.Data.Entity.DbContext. Se utiliza para realizar consultas o hacer cambios en los registros de una base de datos. También se utiliza para configurar clases de dominio, mapeos, caché, transacciones, etc.
+
+# Mapping
+Proceso de establecer la correspondencia entre las entidades de la aplicación y las tablas de la base de datos. Entity Framework admite dos tipos de mapeo.
+## Mapeo por convención
+utiliza convenciones predefinidas para inferir la correspondencia entre las entidades y las tablas de la base de datos. Por ejemplo, si tienes una clase llamada "Producto" en tu aplicación y una tabla llamada "Productos" en la base de datos, Entity Framework inferirá automáticamente la correspondencia entre ellas. También puede inferir las relaciones entre tablas en función de los nombres y las convenciones de nomenclatura.
+
+## Mapeo explícito
+Para tener un control más preciso sobre el mapeo, Entity Framework también permite realizar un mapeo explícito utilizando anotaciones o configuraciones en tiempo de ejecución. Estas anotaciones se colocan en las clases o propiedades y permiten establecer cómo se relacionan con las tablas y columnas de la base de datos. Algunas de las anotaciones más comunes son:
+* '[Table("NombreTabla")]': Especifica el nombre de la tabla asociada a una entidad.
+* '[Column("NombreColumna")]': Especifica el nombre de la columna asociada a una propiedad de una entidad.
+* '[Key]': Indica que una propiedad es una clave primaria.
+* '[ForeignKey("NombrePropiedad")]': Establece una relación de clave foránea con otra entidad.
