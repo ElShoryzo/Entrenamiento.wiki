@@ -3,6 +3,7 @@
 
 ## .NET Framework
 A diferencia de .NET Core, .NET Framework es un bloque monolítico que ha ido creciendo con el tiempo hasta convertirse en algo difícil de manejar. Además, se distribuye a través paquetes descargables que se instalan en el equipo de forma única, es decir, sólo puede existir una copia a nivel de equipo.
+En resumen, Microsoft solamente recomienda utilizar .NET Framework en caso que la aplicación ya esté en .NET Framework o que sea incompatible con .NET Core por temas de tecnologías, librerías, etc.
 
 ## .NET Core
 .NET Core es una implementación de código abierto y multiplataforma de .NET. Fue lanzado en 2016 y se centra en ser modular, ligero y de alto rendimiento. A diferencia de .NET Framework, .NET Core no depende del sistema operativo y puede ejecutarse en Windows, macOS y Linux. Está optimizado para el desarrollo de aplicaciones modernas, incluyendo aplicaciones web, servicios en la nube y aplicaciones de contenedor. .NET Core también es compatible con ASP.NET Core, un marco de trabajo para el desarrollo de aplicaciones web.
