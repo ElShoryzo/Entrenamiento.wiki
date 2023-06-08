@@ -81,3 +81,25 @@ El modelo de entidades y las clases se definen primero en código, y luego Entit
 
 ## Enfoque basado en Model-First
 Se utiliza un diseñador visual para crear el modelo de datos de la aplicación mediante diagramas y herramientas visuales. A partir de este modelo, Entity Framework genera automáticamente el esquema de la base de datos y las clases de entidades correspondientes. Este enfoque es útil cuando se desea definir el modelo de datos de forma visual y generar el esquema de la base de datos y las entidades a partir de él.
+
+# Persistencia
+## Escenario conectado
+Las entidades están vinculadas directamente al contexto de Entity Framework y se mantienen en un estado conectado mientras el contexto está activo. Esto significa que las entidades se cargan desde la base de datos, se modifican y se guardan nuevamente en la base de datos mientras el contexto está disponible. Este enfoque es útil cuando se trabaja con datos en tiempo real, se necesita acceso constante a la base de datos y la base de datos es local.
+> Ventajas
+* Rápida ejecución.
+* El contexto lleva un seguimiento automático de los cambios realizados en las entidades y genera automáticamente las instrucciones SQL necesarias para sincronizar esos cambios con la base de datos. Esto incluye la detección de nuevas entidades, actualización de entidades modificadas y eliminación de entidades eliminadas.
+> Desventajas
+* Al estar el contexto en ejecución la conexión con la base de datos se mantiene abierta.
+* Utiliza muchos recursos.
+
+## Escenario desconectado
+Las entidades se cargan desde la base de datos en un contexto de Entity Framework, pero luego se desconectan del contexto. Esto significa que las entidades no están vinculadas al contexto y no se realizan cambios en la base de datos mientras el contexto está activo. En cambio, las entidades se modifican en memoria y luego se vuelven a conectar al contexto cuando es necesario guardar los cambios en la base de datos. Es útil al trabajar con bases de datos remotas.
+
+> Ventajas
+* Se puede trabajar con datos sin conexión, como en aplicaciones móviles o en escenarios de sincronización de datos. Permite cargar datos de la base de datos, desconectarlos y realizar cambios en memoria sin una conexión activa a la base de datos. Luego, cuando se establece una conexión, los cambios se pueden aplicar a la base de datos utilizando métodos como Attach() y Update().
+* Utiliza menos recursos comparado al escenario conectado.
+* La conexión con base de datos no se mantiene abierta.
+
+> Desventajas
+* Es responsabilidad del desarrollador administrar los cambios en las entidades y asegurarse de que los cambios se sincronicen correctamente con la base de datos cuando se vuelven a conectar al contexto. Por lo que se necesita establecer el estado adecuado a cada entidad antes de guardar.
+* Rendimiento más lento en comparación al escenario conectado.
