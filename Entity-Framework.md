@@ -83,6 +83,8 @@ El modelo de entidades y las clases se definen primero en código, y luego Entit
 Se utiliza un diseñador visual para crear el modelo de datos de la aplicación mediante diagramas y herramientas visuales. A partir de este modelo, Entity Framework genera automáticamente el esquema de la base de datos y las clases de entidades correspondientes. Este enfoque es útil cuando se desea definir el modelo de datos de forma visual y generar el esquema de la base de datos y las entidades a partir de él.
 
 # Persistencia
+Capacidad de almacenar la información de manera duradera, incluso después de que se haya finalizado una operación o se haya apagado el sistema. Es un concepto fundamental en el diseño y funcionamiento de las bases de datos, ya que garantiza la integridad y disponibilidad de los datos a largo plazo.
+
 ## Escenario conectado
 Las entidades están vinculadas directamente al contexto de Entity Framework y se mantienen en un estado conectado mientras el contexto está activo. Esto significa que las entidades se cargan desde la base de datos, se modifican y se guardan nuevamente en la base de datos mientras el contexto está disponible. Este enfoque es útil cuando se trabaja con datos en tiempo real, se necesita acceso constante a la base de datos y la base de datos es local.
 > Ventajas
