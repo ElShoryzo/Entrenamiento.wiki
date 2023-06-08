@@ -69,3 +69,15 @@ La API de Entity Framework mantiene el estado de cada entidad durante su ciclo d
 3. Eliminado
 4. Sin alterar
 5. Separado
+
+# Enfoques
+En Entity Framework, hay diferentes enfoques de desarrollo que se pueden utilizar según las necesidades y preferencias del proyecto.
+
+## Enfoque basado en Database-First
+Se parte de una base de datos existente y se genera el modelo de entidades y el contexto de Entity Framework a partir de esa base de datos. Este enfoque es útil cuando se trabaja con bases de datos preexistentes.
+
+## Enfoque basado en Code-First
+El modelo de entidades y las clases se definen primero en código, y luego Entity Framework genera el esquema de la base de datos a partir de ese código. El desarrollador tiene un control total sobre la definición de las entidades y las relaciones entre ellas. Este enfoque es útil cuando se desea tener un mayor control sobre el diseño del modelo y se prefiere definirlo mediante código.
+
+## Enfoque basado en Model-First
+Se utiliza un diseñador visual para crear el modelo de datos de la aplicación mediante diagramas y herramientas visuales. A partir de este modelo, Entity Framework genera automáticamente el esquema de la base de datos y las clases de entidades correspondientes. Este enfoque es útil cuando se desea definir el modelo de datos de forma visual y generar el esquema de la base de datos y las entidades a partir de él.
