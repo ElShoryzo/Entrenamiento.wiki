@@ -5,7 +5,7 @@ Se refiere a un objeto o clase que asume demasiadas responsabilidades y se vuelv
 
 Tiende a acumular lógica de negocio, manipulación de datos, interacciones con otros objetos y cualquier otra tarea que se le asigne. Esto lleva a un código poco modular, difícil de probar y propenso a errores. Además, la dependencia excesiva de un solo objeto puede generar cuellos de botella y problemas de rendimiento.
 
-> Cómo evitarlo >
+> Cómo evitarlo <
 Se recomienda seguir el principio de responsabilidad única y dividir la funcionalidad en clases más pequeñas y cohesivas. Aplicar patrones de diseño como el patrón de diseño SOLID puede ayudar a distribuir las responsabilidades de manera más efectiva y promover un diseño modular.
 
 # Spaghetti Code (Código Espagueti)
