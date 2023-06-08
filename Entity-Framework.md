@@ -48,3 +48,24 @@ Para tener un control más preciso sobre el mapeo, Entity Framework también per
 * '[Column("NombreColumna")]': Especifica el nombre de la columna asociada a una propiedad de una entidad.
 * '[Key]': Indica que una propiedad es una clave primaria.
 * '[ForeignKey("NombrePropiedad")]': Establece una relación de clave foránea con otra entidad.
+
+# Tipos de entidades
+## POCO
+Las entidades POCO (Plain Old CLR Object) son clases simples y livianas que representan las entidades del dominio en una aplicación. Estas clases no tienen ninguna dependencia directa con Entity Framework y no requieren que hereden de una clase base específica o implementen interfaces especiales. Son utilizadas como modelos de datos y se corresponden directamente con las tablas de la base de datos. Cada propiedad de la entidad POCO mapea a una columna en la tabla. Entity Framework utiliza convenciones de nomenclatura y atributos para establecer las relaciones entre las entidades y las tablas. Brindan flexibilidad y facilidad de uso, ya que se pueden crear y manipular sin ninguna restricción específica de Entity Framework. Esto permite que las entidades sean independientes del framework, lo que facilita la prueba unitaria y el mantenimiento del código.
+
+## Dynamic Proxy
+Es una característica de Entity Framework que se utiliza para agregar comportamiento adicional a las entidades POCO en tiempo de ejecución. Cuando se utiliza el enfoque de "Proxy" en Entity Framework, se generan clases proxy dinámicamente en tiempo de ejecución que se derivan de las clases POCO. Se utilizan para interceptar las llamadas a propiedades y métodos de las entidades, lo que permite habilitar ciertas características de Entity Framework, como el seguimiento de cambios, lazy loading y notificaciones de cambio automático. El Dynamic Proxy actúa como un intermediario entre el código de la aplicación y las entidades POCO, agregando funcionalidad adicional. Las características que debe de cumplir una entidad POCO para pasar a ser una entidad POCO Proxy son las siguintes:
+* La clase debe ser declarada con acceso público.
+* La clase no debe estar sellada.
+* La clase no debe ser abstracta.
+* Cada propiedad de navegación debe estar declarada como pública y virtual.
+* Cada propiedad de colección debe ser ICollection<T>
+* La opción ProxyCreationEnabled no debe estar en false (el valor predeterminado el true) en la clase contextual.
+
+# Estados de entidades
+La API de Entity Framework mantiene el estado de cada entidad durante su ciclo de vida. Cada entidad tiene un estado basado en la operación ejecutada en la misma en la clase contextual. Los estados de entidades son representados por un enum. Los valores son los siguientes:
+1. Agregado
+2. Modificado
+3. Eliminado
+4. Sin alterar
+5. Separado
