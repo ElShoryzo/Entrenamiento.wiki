@@ -7,6 +7,8 @@ Divide el dominio en diferentes conceptos llamados "agregados", "entidades", "ob
 
 El objetivo principal es alinear el diseño del software con el negocio, lo que ayuda a desarrollar aplicaciones más fáciles de mantener y adaptables a medida que los requisitos cambian con el tiempo.
 
+![image](https://github.com/ElShoryzo/Entrenamiento/assets/116706610/1789c0c4-29d5-495b-a3a7-ed65ab0bdef7)
+
 # Behavior-Driven Development (BDD)
 Se enfoca en el comportamiento deseado del software desde la perspectiva del negocio o del usuario. Busca mejorar la comunicación entre los diferentes roles involucrados en el desarrollo de software, como desarrolladores, testers y analistas de negocio.
 
